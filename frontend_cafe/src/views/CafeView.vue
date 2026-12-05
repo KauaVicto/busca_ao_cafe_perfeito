@@ -52,20 +52,16 @@
           </div>
           <form class="cafe-cadastro-form" @submit.prevent="formCadastrarCafe">
             <div class="modal-body">
-              <div class="cafe-detalhes-grade mb-3">
-                <div>
+              <div class="row g-2 mb-2">
+                <div class="col-12">
                   <label for="marca" class="form-label cafe-detalhes-rotulo mb-1">Marca</label>
                   <input type="text" class="form-control" v-model="form.nome" id="marca" required>
                 </div>
-                <div>
-                  <label for="criador" class="form-label cafe-detalhes-rotulo mb-1">Criador</label>
-                  <input type="text" class="form-control" v-model="form.criador" id="criador" required>
-                </div>
-                <div>
+                <div class="col-6">
                   <label for="dia" class="form-label cafe-detalhes-rotulo mb-1">Dia</label>
                   <input type="date" class="form-control" v-model="form.dia" id="dia" required>
                 </div>
-                <div>
+                <div class="col-6">
                   <label for="turno" class="form-label cafe-detalhes-rotulo mb-1">Turno</label>
                   <select class="form-select" v-model="form.turno" id="turno" required>
                     <option value="1">Manhã</option>
@@ -73,24 +69,32 @@
                     <option value="3">Noite</option>
                   </select>
                 </div>
-                <div>
+              </div>
+              <div class="row g-2 align-items-end mb-2">
+                <div class="col-4">
                   <label for="quantidade_cafe" class="form-label cafe-detalhes-rotulo mb-1">Café (g)</label>
                   <input type="number" step="0.1" class="form-control" v-model="form.quantidade_cafe"
                     id="quantidade_cafe" required>
                 </div>
-                <div>
+                <div class="col-4">
                   <label for="quantidade_agua" class="form-label cafe-detalhes-rotulo mb-1">Água (g)</label>
                   <input type="number" step="0.1" class="form-control" v-model="form.quantidade_agua"
                     id="quantidade_agua" required>
                 </div>
-                <div>
+                <div class="col-4">
+                  <label for="moagem" class="form-label cafe-detalhes-rotulo mb-1">Moagem <span class="fw-normal">(opcional)</span></label>
+                  <input type="number" step="1" class="form-control" v-model.number="form.moagem" id="moagem">
+                </div>
+              </div>
+              <div class="row g-2 mb-3">
+                <div class="col-6">
                   <label for="quantidade_acucar" class="form-label cafe-detalhes-rotulo mb-1">Açúcar (g)</label>
                   <input type="number" step="0.1" class="form-control" v-model="form.quantidade_acucar"
                     id="quantidade_acucar" required>
                 </div>
-                <div class="cafe-cadastro-moagem">
-                  <label for="moagem" class="form-label cafe-detalhes-rotulo mb-1">Moagem <span class="fw-normal">(opcional)</span></label>
-                  <input type="number" step="1" class="form-control" v-model.number="form.moagem" id="moagem">
+                <div class="col-6">
+                  <label for="criador" class="form-label cafe-detalhes-rotulo mb-1">Criador</label>
+                  <input type="text" class="form-control" v-model="form.criador" id="criador" required>
                 </div>
               </div>
               <div class="cafe-detalhes-receita">
@@ -639,8 +643,10 @@ export default defineComponent({
   border-top-color: var(--cafe-borda);
 }
 
-.cafe-cadastro-moagem {
-  grid-column: 1 / -1;
+@media (min-width: 576px) {
+  #cadastrarCafeModal .modal-dialog {
+    max-width: min(680px, calc(100% - 2rem));
+  }
 }
 
 .cafe-cadastro-form .form-control,
@@ -672,12 +678,6 @@ export default defineComponent({
   background-color: var(--cafe-destaque);
   border-color: var(--cafe-icone);
   color: var(--cafe-icone);
-}
-
-@media (max-width: 359px) {
-  .cafe-cadastro-form .cafe-detalhes-grade {
-    grid-template-columns: 1fr;
-  }
 }
 
 form {
