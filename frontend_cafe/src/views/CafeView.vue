@@ -158,6 +158,59 @@
       </div>
     </div>
 
+    <div class="modal fade" id="visualizarCafeModal" tabindex="-1" aria-labelledby="visualizarCafeTitulo"
+      aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+        <div class="modal-content">
+          <div class="modal-header align-items-start">
+            <div class="d-flex align-items-center gap-3">
+              <span class="material-symbols-outlined cafe-detalhes-icone" aria-hidden="true">coffee</span>
+              <div class="text-break row">
+                <p class="cafe-detalhes-rotulo mb-1">Detalhes do café</p>
+                <h5 class="modal-title col-12" id="visualizarCafeTitulo">{{ cafeSelecionado?.nome || 'Café' }}</h5>
+              </div>
+            </div>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button>
+          </div>
+          <div v-if="cafeSelecionado" class="modal-body">
+            <dl class="cafe-detalhes-grade mb-3">
+              <div>
+                <dt>Dia</dt>
+                <dd>{{ formatarDia(cafeSelecionado.dia) }}</dd>
+              </div>
+              <div>
+                <dt>Turno</dt>
+                <dd>{{ turnos[cafeSelecionado.turno] ?? 'Não informado' }}</dd>
+              </div>
+              <div>
+                <dt>Café</dt>
+                <dd>{{ cafeSelecionado.quantidade_cafe }} g</dd>
+              </div>
+              <div>
+                <dt>Açúcar</dt>
+                <dd>{{ cafeSelecionado.quantidade_acucar }} g</dd>
+              </div>
+              <div>
+                <dt>Moagem</dt>
+                <dd>{{ cafeSelecionado.moagem ?? 'Não informada' }}</dd>
+              </div>
+              <div>
+                <dt>Criador</dt>
+                <dd>{{ cafeSelecionado.criador }}</dd>
+              </div>
+            </dl>
+            <section class="cafe-detalhes-receita" aria-labelledby="cafeReceitaTitulo">
+              <h6 id="cafeReceitaTitulo" class="d-flex align-items-center gap-2 mb-2">
+                <span class="material-symbols-outlined" aria-hidden="true">menu_book</span>
+                Receita
+              </h6>
+              <p class="mb-0 text-break">{{ cafeSelecionado.receita || 'Não informada' }}</p>
+            </section>
+          </div>
+        </div>
+      </div>
+    </div>
+
     <div class="modal fade" id="modal_comentarios" tabindex="-1" role="dialog" aria-labelledby="exampleModalCenterTitle"
       aria-hidden="true">
       <div class="modal-dialog modal-dialog-centered modal-lg" role="document">
@@ -199,6 +252,8 @@ export interface Cafe {
   turno: number;
   nome: string;
   quantidade_cafe: number;
+  moagem: number | null;
+  receita: string | null;
   quantidade_acucar: number;
   criador: string;
   nota_geral: string;
@@ -207,6 +262,8 @@ export interface Cafe {
 
 interface returnData {
   cafes: Cafe[],
+  cafeSelecionado: Cafe | null,
+  turnos: Record<number, string>,
   columns: any,
   options: object,
   form: any,
@@ -227,6 +284,8 @@ export default defineComponent({
   data(): returnData {
     return {
       cafes: [],
+      cafeSelecionado: null,
+      turnos: { 1: 'Manhã', 2: 'Tarde', 3: 'Noite' },
       columns: [
         {
           data: 'dia', render: function (data: any, type: any, row: any, meta: any) {
@@ -269,6 +328,7 @@ export default defineComponent({
         {
           data: null, render: function (data: any, type: any, row: any, meta: any) {
             return `
+              <button type="button" data-id="${data.id}" class="btn abrir_modal_cafe" data-bs-toggle="modal" data-bs-target="#visualizarCafeModal" aria-label="Visualizar café" title="Visualizar café"><span class="material-symbols-outlined" aria-hidden="true">visibility</span></button>
               <button data-id="${data.id}" class="btn abrir_modal_avaliacao" data-bs-toggle="modal" data-bs-target="#cadastrarAvaliacaoModal" class="btn"><span class="material-symbols-outlined" data-id="${data.id}">done_outline</span></button>
               <button data-id="${data.id}" class="btn abrir_comentario" data-bs-toggle="modal" data-bs-target="#modal_comentarios" ><span class="material-symbols-outlined" data-id="${data.id}">comment</span></button>
             `
@@ -303,6 +363,8 @@ export default defineComponent({
     }
   },
   async mounted() {
+    $(this.$el).on('click', '.abrir_modal_cafe', this.abrir_modal_cafe)
+
     await this.listCafes();
 
     $('body').on('click', '.abrir_comentario', this.abrir_comentarios)
@@ -310,7 +372,17 @@ export default defineComponent({
     $('body').on('click', '.abrir_modal_avaliacao', this.abrir_modal_avaliacao)
 
   },
+  beforeUnmount() {
+    $(this.$el).off('click', '.abrir_modal_cafe', this.abrir_modal_cafe)
+  },
   methods: {
+    formatarDia(dia: string) {
+      return moment(dia).format('DD/MM/YYYY')
+    },
+    abrir_modal_cafe(evento: JQuery.ClickEvent) {
+      const cafeId = Number($(evento.currentTarget).attr('data-id'))
+      this.cafeSelecionado = this.cafes.find(cafe => cafe.id === cafeId) ?? null
+    },
     formCadastrarCafe() {
       const data = {
         dia: this.form.dia,
@@ -334,7 +406,7 @@ export default defineComponent({
       const response = await api.get('/cafe/findall')
 
       this.cafes = response.data.cafes.map((cafe: Cafe) => {
-        let { criador, dia, turno, id, nome, quantidade_acucar, quantidade_cafe, nota_geral, total_avaliacao } = cafe
+        let { criador, dia, turno, id, nome, quantidade_acucar, quantidade_cafe, moagem, receita, nota_geral, total_avaliacao } = cafe
 
         let nota: number = parseFloat(nota_geral)
         if (!nota_geral)
@@ -346,6 +418,8 @@ export default defineComponent({
           turno: turno,
           nome: nome,
           quantidade_cafe: quantidade_cafe,
+          moagem: moagem,
+          receita: receita,
           quantidade_acucar: quantidade_acucar,
           criador: criador,
           nota_geral: nota.toFixed(1),
@@ -454,6 +528,92 @@ export default defineComponent({
 
 <style>
 @import 'datatables.net-bs5';
+
+#visualizarCafeModal {
+  --cafe-superficie: #f6f3ef;
+  --cafe-destaque: #f1e2d4;
+  --cafe-icone: #714530;
+  --cafe-borda: #e5dbd1;
+}
+
+.dark-mode #visualizarCafeModal {
+  --cafe-superficie: #2e2a27;
+  --cafe-destaque: #48362d;
+  --cafe-icone: #f4c8a8;
+  --cafe-borda: #4f4239;
+}
+
+#visualizarCafeModal .modal-content {
+  border: 1px solid var(--cafe-borda);
+  border-radius: 1.25rem;
+  box-shadow: 0 1rem 3rem rgba(0, 0, 0, .2);
+  text-align: left;
+}
+
+#visualizarCafeModal .modal-header,
+#visualizarCafeModal .modal-body {
+  padding: 1.25rem;
+}
+
+#visualizarCafeModal .modal-header {
+  background: var(--cafe-superficie);
+  border-bottom-color: var(--cafe-borda);
+}
+
+.dark-mode #visualizarCafeModal .btn-close {
+  filter: invert(1);
+}
+
+.cafe-detalhes-icone {
+  display: grid;
+  flex: 0 0 3rem;
+  height: 3rem;
+  place-items: center;
+  border-radius: .875rem;
+  background: var(--cafe-destaque);
+  color: var(--cafe-icone);
+}
+
+#visualizarCafeModal .modal-title {
+  font-size: 1.375rem;
+  font-weight: 700;
+}
+
+.cafe-detalhes-grade {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .625rem;
+}
+
+.cafe-detalhes-grade > div,
+.cafe-detalhes-receita {
+  padding: .75rem 1rem;
+  border: 1px solid var(--cafe-borda);
+  border-radius: .875rem;
+  background: var(--cafe-superficie);
+}
+
+.cafe-detalhes-rotulo,
+.cafe-detalhes-grade dt {
+  color: var(--cafe-icone);
+  font-size: .8125rem;
+  font-weight: 600;
+}
+
+.cafe-detalhes-grade dd {
+  margin: .125rem 0 0;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.cafe-detalhes-receita h6 {
+  color: var(--cafe-icone);
+  font-weight: 700;
+}
+
+.cafe-detalhes-receita p {
+  white-space: pre-wrap;
+}
 
 form {
   text-align: left;
