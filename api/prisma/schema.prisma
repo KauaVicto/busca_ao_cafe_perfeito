@@ -20,6 +20,7 @@ model Cafe {
   turno             Int?
   nome              String
   quantidade_cafe   Float
+  quantidade_agua   Float    @default(0)
   moagem            Int?
   receita           String?  @db.Text
   quantidade_acucar Float
