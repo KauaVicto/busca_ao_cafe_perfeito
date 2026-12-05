@@ -80,6 +80,11 @@
               </div>
 
               <div class="mb-3">
+                <label for="moagem" class="form-label">Moagem</label>
+                <input type="number" step="1" class="form-control" v-model.number="form.moagem" id="moagem">
+              </div>
+
+              <div class="mb-3">
                 <label for="quantidade_acucar" class="form-label">Quantidade de açúcar(g)</label>
                 <input type="number" step="0.1" class="form-control" v-model="form.quantidade_acucar"
                   id="quantidade_acucar" required>
@@ -273,6 +278,7 @@ export default defineComponent({
         nome: '',
         turno: 1,
         quantidade_cafe: 0,
+        moagem: '',
         quantidade_acucar: 0,
         criador: ''
       },
@@ -305,6 +311,7 @@ export default defineComponent({
         nome: this.form.nome,
         turno: parseInt(this.form.turno),
         quantidade_cafe: this.form.quantidade_cafe,
+        moagem: this.form.moagem === '' ? null : this.form.moagem,
         quantidade_acucar: this.form.quantidade_acucar,
         criador: this.form.criador
       }

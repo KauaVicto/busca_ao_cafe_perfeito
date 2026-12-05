@@ -20,6 +20,7 @@ model Cafe {
   turno             Int?
   nome              String
   quantidade_cafe   Float
+  moagem            Int?
   quantidade_acucar Float
   criador           String   @db.VarChar(40)
   // Adicione outros atributos relacionados ao café conforme necessário

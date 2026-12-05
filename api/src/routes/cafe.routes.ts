@@ -42,7 +42,7 @@ cafeRouter.post('/create', async (req: Request, res: Response, next: NextFunctio
 
         const controller = new CreateCafeController();
 
-        controller.handle(req, res);
+        await controller.handle(req, res);
 
 
 
