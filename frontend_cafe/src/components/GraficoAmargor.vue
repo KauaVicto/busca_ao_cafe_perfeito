@@ -38,6 +38,18 @@ export default defineComponent({
 
     const grafico_amargor = new Chart(ctx, {
       type: 'line',
+      plugins: [{
+        id: 'faixa-ideal',
+        beforeDraw({ ctx, chartArea, scales }) {
+          const topo = scales.y.getPixelForValue(3.5)
+          const base = scales.y.getPixelForValue(2.5)
+
+          ctx.save()
+          ctx.fillStyle = 'rgba(34, 197, 94, 0.2)'
+          ctx.fillRect(chartArea.left, topo, chartArea.width, base - topo)
+          ctx.restore()
+        }
+      }],
       data: {
         labels: cafesChart.map(cafe => cafe.criador.split(' ')[0]),
         datasets: [
