@@ -56,6 +56,11 @@ export default defineComponent({
         ]
       },
       options: {
+        elements: {
+          line: {
+            tension: 0.2
+          }
+        },
         scales: {
           y: {
             beginAtZero: true,
