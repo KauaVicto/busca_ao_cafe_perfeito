@@ -82,7 +82,8 @@
                     id="quantidade_agua" required>
                 </div>
                 <div class="col-4">
-                  <label for="moagem" class="form-label cafe-detalhes-rotulo mb-1">Moagem <span class="fw-normal">(opcional)</span></label>
+                  <label for="moagem" class="form-label cafe-detalhes-rotulo mb-1">Moagem <span
+                      class="fw-normal">(opcional)</span></label>
                   <input type="number" step="1" class="form-control" v-model.number="form.moagem" id="moagem">
                 </div>
               </div>
@@ -114,8 +115,8 @@
       </div>
     </div>
 
-    <div class="modal fade modal-cafe" id="cadastrarAvaliacaoModal" tabindex="-1" aria-labelledby="cadastrarAvaliacaoTitulo"
-      aria-hidden="true">
+    <div class="modal fade modal-cafe" id="cadastrarAvaliacaoModal" tabindex="-1"
+      aria-labelledby="cadastrarAvaliacaoTitulo" aria-hidden="true">
       <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
         <div class="modal-content">
           <div class="modal-header align-items-start">
@@ -131,17 +132,23 @@
 
             <form class="cafe-avaliacao-form" @submit.prevent="formCadastrarAvaliacao">
 
-              <label for="amargor" class="form-label cafe-detalhes-rotulo">Amargor <span class="badge">{{
-                parseFloat(formAvaliacao.amargor) == 3 ? 'Ideal' :
-                  parseFloat(formAvaliacao.amargor).toFixed(1) }}</span></label>
-              <input type="range" v-model="formAvaliacao.amargor" @change="alterLabelAmargor" class="form-range"
-                min="1" max="5" step="0.1" id="amargor">
+              <label for="acidez" class="form-label cafe-detalhes-rotulo">Acidez <span class="badge">{{
+                parseFloat(formAvaliacao.acidez) == 3 ? 'Ideal' : parseFloat(formAvaliacao.acidez).toFixed(1)
+                  }}</span></label>
+              <input type="range" v-model="formAvaliacao.acidez" class="form-range" min="1" max="5" step="0.1"
+                id="acidez">
 
               <label for="doce" class="form-label cafe-detalhes-rotulo">Doçura <span class="badge">{{
                 parseFloat(formAvaliacao.doce) == 3 ? 'Ideal' : parseFloat(formAvaliacao.doce).toFixed(1)
                   }}</span></label>
               <input type="range" v-model="formAvaliacao.doce" @change="alterLabelDoce" class="form-range" min="1"
                 max="5" step="0.1" id="doce">
+
+              <label for="amargor" class="form-label cafe-detalhes-rotulo">Amargor <span class="badge">{{
+                parseFloat(formAvaliacao.amargor) == 3 ? 'Ideal' :
+                  parseFloat(formAvaliacao.amargor).toFixed(1) }}</span></label>
+              <input type="range" v-model="formAvaliacao.amargor" @change="alterLabelAmargor" class="form-range" min="1"
+                max="5" step="0.1" id="amargor">
 
               <label for="sabor" class="form-label cafe-detalhes-rotulo">Sabor <span class="badge">{{
                 parseFloat(formAvaliacao.sabor).toFixed(1) }}</span></label>
@@ -385,6 +392,7 @@ export default defineComponent({
         sabor: '0',
         amargor: '3',
         doce: '3',
+        acidez: '3',
         nota_geral: '0',
         comentario: '',
         cafe_id: ''
@@ -493,6 +501,7 @@ export default defineComponent({
         sabor: parseFloat(this.formAvaliacao.sabor),
         amargor: parseFloat(this.formAvaliacao.amargor),
         doce: parseFloat(this.formAvaliacao.doce),
+        acidez: parseFloat(this.formAvaliacao.acidez),
         nota_geral: parseFloat(this.formAvaliacao.nota_geral),
         comentario: this.formAvaliacao.comentario,
         cafe_id: parseInt(this.formAvaliacao.cafe_id)
@@ -509,11 +518,12 @@ export default defineComponent({
           cafeFind.nota_geral = response.cafe.nota_geral.toFixed(1)
 
           this.formAvaliacao.sabor = '0',
-          this.formAvaliacao.amargor = '3',
-          this.formAvaliacao.doce = '3',
-          this.formAvaliacao.nota_geral = '0',
-          this.formAvaliacao.comentario = '',
-          this.formAvaliacao.cafe_id = ''
+            this.formAvaliacao.amargor = '3',
+            this.formAvaliacao.doce = '3',
+            this.formAvaliacao.acidez = '3',
+            this.formAvaliacao.nota_geral = '0',
+            this.formAvaliacao.comentario = '',
+            this.formAvaliacao.cafe_id = ''
 
           this.componenteKey++;
         })

@@ -9,6 +9,9 @@
       <label for="doce" class="form-label">Doçura <span class="badge bg-primary">{{ parseFloat(form.doce) == 3 ? 'Ideal' : parseFloat(form.doce).toFixed(1) }}</span></label>
       <input type="range" v-model="form.doce" @change="alterLabelDoce" class="form-range" min="1" max="5" step="0.1" id="doce">
       
+      <label for="acidez" class="form-label">Acidez <span class="badge bg-primary">{{ parseFloat(form.acidez) == 3 ? 'Ideal' : parseFloat(form.acidez).toFixed(1) }}</span></label>
+      <input type="range" v-model="form.acidez" class="form-range" min="1" max="5" step="0.1" id="acidez">
+
       <label for="sabor" class="form-label">Sabor <span class="badge bg-primary">{{ parseFloat(form.sabor).toFixed(1) }}</span></label>
       <input type="range" v-model="form.sabor" class="form-range" min="0" max="10" step="0.1" id="sabor">
 
@@ -39,6 +42,7 @@ export default defineComponent({
         sabor: '0',
         amargor: '3',
         doce: '3',
+        acidez: '3',
         nota_geral: '0',
         comentario: '',
       },
@@ -50,10 +54,11 @@ export default defineComponent({
     submitForm() {
       const id: string = this.$route.params.id as string
 
-      api.post('/cafe/avaliacao/create', {
+      api.post('/avaliacao/create', {
         sabor: parseFloat(this.form.sabor),
         amargor: parseFloat(this.form.amargor),
         doce: parseFloat(this.form.doce),
+        acidez: parseFloat(this.form.acidez),
         nota_geral: parseFloat(this.form.nota_geral),
         comentario: this.form.comentario,
         cafe_id: parseInt(id)

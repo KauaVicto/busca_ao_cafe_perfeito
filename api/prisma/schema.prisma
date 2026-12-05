@@ -40,6 +40,7 @@ model Avaliacao {
   sabor       Float
   amargor Float
   doce        Float
+  acidez      Float   @default(3)
   nota_geral  Float
   comentario  String?
   cafe_id     Int
