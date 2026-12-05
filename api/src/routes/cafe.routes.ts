@@ -2,7 +2,7 @@ import { CreateCafeController } from '@application/useCase/cafe/createCafe/creat
 import express from 'express';
 import type { NextFunction, Request, Response, Router } from 'express';
 import { FindAllCafeController } from '@application/useCase/cafe/findAllCafe/findAllCafeController';
-import { FindAvgIntensidadeDoceController } from '@application/useCase/cafe/findAvgIntensidadeDoce/findAvgIntensidadeDoceController';
+import { FindAvgAmargorDoceController } from '@application/useCase/cafe/findAvgAmargorDoce/findAvgAmargorDoceController';
 
 const cafeRouter: Router = express.Router();
 
@@ -21,11 +21,11 @@ cafeRouter.get('/findall', async (req: Request, res: Response, next: NextFunctio
     }
 });
 
-cafeRouter.get('/findIntensidadeDoce', async (req: Request, res: Response, next: NextFunction) => {
+cafeRouter.get('/findAmargorDoce', async (req: Request, res: Response, next: NextFunction) => {
     try {
 
 
-        const controller = new FindAvgIntensidadeDoceController();
+        const controller = new FindAvgAmargorDoceController();
 
         controller.handle(req, res);
 

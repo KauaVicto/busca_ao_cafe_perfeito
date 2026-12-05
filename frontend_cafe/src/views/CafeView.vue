@@ -32,7 +32,7 @@
 
         <GraficoNotaGeral :key="componenteKey" />
 
-        <GraficoIntensidade :key="componenteKey" />
+        <GraficoAmargor :key="componenteKey" />
 
 
       </div>
@@ -131,11 +131,11 @@
 
             <form class="cafe-avaliacao-form" @submit.prevent="formCadastrarAvaliacao">
 
-              <label for="intensidade" class="form-label cafe-detalhes-rotulo">Intensidade <span class="badge">{{
-                parseFloat(formAvaliacao.intensidade) == 3 ? 'Ideal' :
-                  parseFloat(formAvaliacao.intensidade).toFixed(1) }}</span></label>
-              <input type="range" v-model="formAvaliacao.intensidade" @change="alterLabelIntensidade" class="form-range"
-                min="1" max="5" step="0.1" id="intensidade">
+              <label for="amargor" class="form-label cafe-detalhes-rotulo">Amargor <span class="badge">{{
+                parseFloat(formAvaliacao.amargor) == 3 ? 'Ideal' :
+                  parseFloat(formAvaliacao.amargor).toFixed(1) }}</span></label>
+              <input type="range" v-model="formAvaliacao.amargor" @change="alterLabelAmargor" class="form-range"
+                min="1" max="5" step="0.1" id="amargor">
 
               <label for="doce" class="form-label cafe-detalhes-rotulo">Doçura <span class="badge">{{
                 parseFloat(formAvaliacao.doce) == 3 ? 'Ideal' : parseFloat(formAvaliacao.doce).toFixed(1)
@@ -252,7 +252,7 @@
 
 <script lang="ts">
 import { defineComponent } from 'vue';
-import GraficoIntensidade from '@/components/GraficoIntensidade.vue'; // @ is an alias to /src
+import GraficoAmargor from '@/components/GraficoAmargor.vue'; // @ is an alias to /src
 import GraficoNotaGeral from '@/components/GraficoNotaGeral.vue';
 import { api } from '@/config/axios'
 import { converterData } from '@/config/date'
@@ -289,7 +289,7 @@ interface returnData {
   options: object,
   form: any,
   formAvaliacao: any,
-  labelIntensidade: string,
+  labelAmargor: string,
   labelDoce: string,
   componenteKey: number,
   comentarios: Array<string>
@@ -298,7 +298,7 @@ interface returnData {
 export default defineComponent({
   name: 'CafeView',
   components: {
-    GraficoIntensidade,
+    GraficoAmargor,
     GraficoNotaGeral,
     DataTable
   },
@@ -383,13 +383,13 @@ export default defineComponent({
       },
       formAvaliacao: {
         sabor: '0',
-        intensidade: '3',
+        amargor: '3',
         doce: '3',
         nota_geral: '0',
         comentario: '',
         cafe_id: ''
       },
-      labelIntensidade: 'Ideal',
+      labelAmargor: 'Ideal',
       labelDoce: 'Ideal',
       comentarios: [],
       componenteKey: 0
@@ -491,7 +491,7 @@ export default defineComponent({
 
       api.post('/avaliacao/create', {
         sabor: parseFloat(this.formAvaliacao.sabor),
-        intensidade: parseFloat(this.formAvaliacao.intensidade),
+        amargor: parseFloat(this.formAvaliacao.amargor),
         doce: parseFloat(this.formAvaliacao.doce),
         nota_geral: parseFloat(this.formAvaliacao.nota_geral),
         comentario: this.formAvaliacao.comentario,
@@ -509,7 +509,7 @@ export default defineComponent({
           cafeFind.nota_geral = response.cafe.nota_geral.toFixed(1)
 
           this.formAvaliacao.sabor = '0',
-          this.formAvaliacao.intensidade = '3',
+          this.formAvaliacao.amargor = '3',
           this.formAvaliacao.doce = '3',
           this.formAvaliacao.nota_geral = '0',
           this.formAvaliacao.comentario = '',
@@ -518,23 +518,23 @@ export default defineComponent({
           this.componenteKey++;
         })
     },
-    alterLabelIntensidade(event: any) {
-      let intensidade = parseInt(event.target.value)
-      switch (intensidade) {
+    alterLabelAmargor(event: any) {
+      let amargor = parseInt(event.target.value)
+      switch (amargor) {
         case 1:
-          this.labelIntensidade = 'Muito fraco'
+          this.labelAmargor = 'Muito fraco'
           break;
         case 2:
-          this.labelIntensidade = 'Fraco'
+          this.labelAmargor = 'Fraco'
           break;
         case 3:
-          this.labelIntensidade = 'Ideal'
+          this.labelAmargor = 'Ideal'
           break;
         case 4:
-          this.labelIntensidade = 'Forte'
+          this.labelAmargor = 'Forte'
           break;
         case 5:
-          this.labelIntensidade = 'Muito Forte'
+          this.labelAmargor = 'Muito Forte'
           break;
       }
     },

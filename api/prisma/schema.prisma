@@ -38,7 +38,7 @@ model Cafe {
 model Avaliacao {
   id          Int     @id @default(autoincrement())
   sabor       Float
-  intensidade Float
+  amargor Float
   doce        Float
   nota_geral  Float
   comentario  String?

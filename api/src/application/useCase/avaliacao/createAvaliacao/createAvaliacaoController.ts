@@ -5,7 +5,7 @@ import { CafeRepository } from "src/repository/cafeRepository";
 
 interface avaliacaoBodyRequest {
     sabor: number
-    intensidade: number
+    amargor: number
     doce: number
     nota_geral: number
     comentario: string
@@ -21,12 +21,12 @@ export class CreateAvaliacaoController extends Prisma {
 
     async handle(req: Request<{}, {}, avaliacaoBodyRequest>, res: Response) {
 
-        const { comentario, doce, intensidade, nota_geral, sabor, cafe_id } = req.body
+        const { comentario, doce, amargor, nota_geral, sabor, cafe_id } = req.body
 
         await this.prisma.avaliacao.create({
             data: {
                 doce,
-                intensidade,
+                amargor,
                 nota_geral,
                 sabor,
                 cafe_id,

@@ -3,8 +3,8 @@
     <h1 class="display-6 text-center">Avalie o Café</h1>
     <form @submit.prevent="submitForm">
 
-      <label for="intensidade" class="form-label">Intensidade <span class="badge bg-primary">{{ parseFloat(form.intensidade) == 3 ? 'Ideal' : parseFloat(form.intensidade).toFixed(1) }}</span></label>
-      <input type="range" v-model="form.intensidade" @change="alterLabelIntensidade" class="form-range" min="1" max="5" step="0.1" id="intensidade">
+      <label for="amargor" class="form-label">Amargor <span class="badge bg-primary">{{ parseFloat(form.amargor) == 3 ? 'Ideal' : parseFloat(form.amargor).toFixed(1) }}</span></label>
+      <input type="range" v-model="form.amargor" @change="alterLabelAmargor" class="form-range" min="1" max="5" step="0.1" id="amargor">
 
       <label for="doce" class="form-label">Doçura <span class="badge bg-primary">{{ parseFloat(form.doce) == 3 ? 'Ideal' : parseFloat(form.doce).toFixed(1) }}</span></label>
       <input type="range" v-model="form.doce" @change="alterLabelDoce" class="form-range" min="1" max="5" step="0.1" id="doce">
@@ -37,12 +37,12 @@ export default defineComponent({
     return {
       form: {
         sabor: '0',
-        intensidade: '3',
+        amargor: '3',
         doce: '3',
         nota_geral: '0',
         comentario: '',
       },
-      labelIntensidade: 'Ideal',
+      labelAmargor: 'Ideal',
       labelDoce: 'Ideal'
     }
   },
@@ -52,7 +52,7 @@ export default defineComponent({
 
       api.post('/cafe/avaliacao/create', {
         sabor: parseFloat(this.form.sabor),
-        intensidade: parseFloat(this.form.intensidade),
+        amargor: parseFloat(this.form.amargor),
         doce: parseFloat(this.form.doce),
         nota_geral: parseFloat(this.form.nota_geral),
         comentario: this.form.comentario,
@@ -63,23 +63,23 @@ export default defineComponent({
           this.$router.push("/")
         })
     },
-    alterLabelIntensidade(event: any) {
-      let intensidade = parseInt(event.target.value)
-      switch(intensidade) {
+    alterLabelAmargor(event: any) {
+      let amargor = parseInt(event.target.value)
+      switch(amargor) {
         case 1:
-          this.labelIntensidade = 'Muito fraco'
+          this.labelAmargor = 'Muito fraco'
           break;
         case 2:
-          this.labelIntensidade = 'Fraco'
+          this.labelAmargor = 'Fraco'
           break;
         case 3:
-          this.labelIntensidade = 'Ideal'
+          this.labelAmargor = 'Ideal'
           break;
         case 4:
-          this.labelIntensidade = 'Forte'
+          this.labelAmargor = 'Forte'
           break;
         case 5:
-          this.labelIntensidade = 'Muito Forte'
+          this.labelAmargor = 'Muito Forte'
           break;
       }
     },

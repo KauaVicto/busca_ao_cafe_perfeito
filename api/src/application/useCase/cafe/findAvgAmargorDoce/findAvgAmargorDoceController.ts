@@ -6,11 +6,11 @@ type resBodyCafe = {
     id: number;
     criador: string;
     dia: string;
-    intensidade: number;
+    amargor: number;
     docura: number
 }
 
-export class FindAvgIntensidadeDoceController extends Prisma {
+export class FindAvgAmargorDoceController extends Prisma {
 
     constructor() {
         super()
@@ -22,7 +22,7 @@ export class FindAvgIntensidadeDoceController extends Prisma {
         const cafes: Array<resBodyCafe> = await this.prisma.$queryRaw`
             SELECT 
             ca.*,
-            avg(ava.intensidade) AS intensidade,
+            avg(ava.amargor) AS amargor,
             avg(ava.doce) AS docura
             FROM cafe.tbcafes ca
             LEFT JOIN cafe.tbavaliacoes ava ON ca.id = ava.cafe_id
@@ -35,7 +35,7 @@ export class FindAvgIntensidadeDoceController extends Prisma {
                 id: cafe.id,
                 criador: cafe.criador,
                 dia: moment.utc(cafe.dia).format('YYYY-MM-DD HH:mm:ss'),
-                intensidade: cafe.intensidade ? parseFloat(cafe.intensidade.toFixed(2)) : 3.0,
+                amargor: cafe.amargor ? parseFloat(cafe.amargor.toFixed(2)) : 3.0,
                 docura: cafe.docura ? parseFloat(cafe.docura.toFixed(2)) : 3.0
             }
         })

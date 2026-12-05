@@ -1,5 +1,5 @@
 <template>
-  <canvas id="grafico_intensidade" height="100"></canvas>
+  <canvas id="grafico_amargor" height="100"></canvas>
 </template>
 
 <script lang="ts">
@@ -13,7 +13,7 @@ import $ from 'jquery';
 interface Cafe {
   id: number;
   dia: string;
-  intensidade: number;
+  amargor: number;
   docura: number;
   criador: string;
 }
@@ -29,20 +29,20 @@ export default defineComponent({
     }
   },
   async mounted() {
-    const ctx: ChartItem = document.getElementById('grafico_intensidade') as ChartItem;
+    const ctx: ChartItem = document.getElementById('grafico_amargor') as ChartItem;
 
     await this.listCafes();
 
     let cafesChart = this.cafes.slice(0, 15).sort((a, b) => a.id - b.id)
 
-    const grafico_intensidade = new Chart(ctx, {
+    const grafico_amargor = new Chart(ctx, {
       type: 'line',
       data: {
         labels: cafesChart.map(cafe => cafe.criador.split(' ')[0]),
         datasets: [
           {
-            label: 'Intensidade',
-            data: cafesChart.map(cafe => (cafe.intensidade))
+            label: 'Amargor',
+            data: cafesChart.map(cafe => (cafe.amargor))
           },
           {
             label: 'Doçura',
@@ -61,9 +61,9 @@ export default defineComponent({
       }
     });
 
-    this.updateTheme(grafico_intensidade)
+    this.updateTheme(grafico_amargor)
     $('#btn_dark').on('click', () => {
-      this.updateTheme(grafico_intensidade)
+      this.updateTheme(grafico_amargor)
     })
   },
   methods: {
@@ -78,16 +78,16 @@ export default defineComponent({
       chart.update()
     },
     async listCafes() {
-      const response = await api.get('/cafe/findIntensidadeDoce')
+      const response = await api.get('/cafe/findAmargorDoce')
 
       this.cafes = response.data.cafes.map((cafe: Cafe) => {
-        let { id, criador, dia, docura, intensidade } = cafe
+        let { id, criador, dia, docura, amargor } = cafe
 
         return {
           id: id,
           dia: dia,
           criador: criador,
-          intensidade: intensidade,
+          amargor: amargor,
           docura: docura,
         }
       })
