@@ -7,7 +7,8 @@ type resBodyCafe = {
     criador: string;
     dia: string;
     amargor: number;
-    docura: number
+    docura: number;
+    acidez: number;
 }
 
 export class FindAvgAmargorDoceController extends Prisma {
@@ -23,6 +24,7 @@ export class FindAvgAmargorDoceController extends Prisma {
             SELECT 
             ca.*,
             avg(ava.amargor) AS amargor,
+            avg(ava.acidez) AS acidez,
             avg(ava.doce) AS docura
             FROM cafe.tbcafes ca
             LEFT JOIN cafe.tbavaliacoes ava ON ca.id = ava.cafe_id
@@ -36,7 +38,8 @@ export class FindAvgAmargorDoceController extends Prisma {
                 criador: cafe.criador,
                 dia: moment.utc(cafe.dia).format('YYYY-MM-DD HH:mm:ss'),
                 amargor: cafe.amargor ? parseFloat(cafe.amargor.toFixed(2)) : 3.0,
-                docura: cafe.docura ? parseFloat(cafe.docura.toFixed(2)) : 3.0
+                docura: cafe.docura ? parseFloat(cafe.docura.toFixed(2)) : 3.0,
+                acidez: cafe.acidez ? parseFloat(cafe.acidez.toFixed(2)) : 3.0,
             }
         })
 

@@ -14,6 +14,7 @@ interface Cafe {
   id: number;
   dia: string;
   amargor: number;
+  acidez: number;
   docura: number;
   criador: string;
 }
@@ -41,12 +42,16 @@ export default defineComponent({
         labels: cafesChart.map(cafe => cafe.criador.split(' ')[0]),
         datasets: [
           {
-            label: 'Amargor',
-            data: cafesChart.map(cafe => (cafe.amargor))
+            label: 'Acidez',
+            data: cafesChart.map(cafe => (cafe.acidez))
           },
           {
             label: 'Doçura',
             data: cafesChart.map(cafe => (cafe.docura))
+          },
+          {
+            label: 'Amargor',
+            data: cafesChart.map(cafe => (cafe.amargor))
           }
         ]
       },
@@ -81,7 +86,7 @@ export default defineComponent({
       const response = await api.get('/cafe/findAmargorDoce')
 
       this.cafes = response.data.cafes.map((cafe: Cafe) => {
-        let { id, criador, dia, docura, amargor } = cafe
+        let { id, criador, dia, docura, amargor, acidez } = cafe
 
         return {
           id: id,
@@ -89,6 +94,7 @@ export default defineComponent({
           criador: criador,
           amargor: amargor,
           docura: docura,
+          acidez: acidez
         }
       })
 
