@@ -38,72 +38,67 @@
       </div>
     </div>
 
-    <!-- Modal -->
-    <div class="modal fade" id="cadastrarCafeModal" tabindex="-1" aria-labelledby="exampleModalLabel"
+    <div class="modal fade modal-cafe" id="cadastrarCafeModal" tabindex="-1" aria-labelledby="cadastrarCafeTitulo"
       aria-hidden="true">
-      <div class="modal-dialog">
+      <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
         <div class="modal-content">
-          <div class="modal-header">
-            <h5 class="modal-title" id="exampleModalLabel">Cadastrar Café</h5>
+          <div class="modal-header align-items-start">
+            <div class="d-flex align-items-center gap-3">
+              <span class="material-symbols-outlined cafe-detalhes-icone" aria-hidden="true">coffee</span>
+              <h5 class="modal-title" id="cadastrarCafeTitulo">Cadastrar café</h5>
+            </div>
             <button type="button" class="btn-close" id="close_modal_cafe" data-bs-dismiss="modal"
-              aria-label="Close"></button>
+              aria-label="Fechar"></button>
           </div>
-          <form @submit.prevent="formCadastrarCafe">
+          <form class="cafe-cadastro-form" @submit.prevent="formCadastrarCafe">
             <div class="modal-body">
-
-              <div class="row">
-
-                <div class="mb-3 col-md-6 form-group">
-                  <label for="dia" class="form-label">Dia</label>
+              <div class="cafe-detalhes-grade mb-3">
+                <div>
+                  <label for="marca" class="form-label cafe-detalhes-rotulo mb-1">Marca</label>
+                  <input type="text" class="form-control" v-model="form.nome" id="marca" required>
+                </div>
+                <div>
+                  <label for="criador" class="form-label cafe-detalhes-rotulo mb-1">Criador</label>
+                  <input type="text" class="form-control" v-model="form.criador" id="criador" required>
+                </div>
+                <div>
+                  <label for="dia" class="form-label cafe-detalhes-rotulo mb-1">Dia</label>
                   <input type="date" class="form-control" v-model="form.dia" id="dia" required>
                 </div>
-
-                <div class="mb-3 col-md-6 form-group">
-                  <label for="dia" class="form-label">Turno</label>
-                  <select class="form-control" v-model="form.turno" id="turno" required>
+                <div>
+                  <label for="turno" class="form-label cafe-detalhes-rotulo mb-1">Turno</label>
+                  <select class="form-select" v-model="form.turno" id="turno" required>
                     <option value="1">Manhã</option>
                     <option value="2">Tarde</option>
                     <option value="3">Noite</option>
                   </select>
                 </div>
+                <div>
+                  <label for="quantidade_cafe" class="form-label cafe-detalhes-rotulo mb-1">Café (g)</label>
+                  <input type="number" step="0.1" class="form-control" v-model="form.quantidade_cafe"
+                    id="quantidade_cafe" required>
+                </div>
+                <div>
+                  <label for="quantidade_acucar" class="form-label cafe-detalhes-rotulo mb-1">Açúcar (g)</label>
+                  <input type="number" step="0.1" class="form-control" v-model="form.quantidade_acucar"
+                    id="quantidade_acucar" required>
+                </div>
+                <div class="cafe-cadastro-moagem">
+                  <label for="moagem" class="form-label cafe-detalhes-rotulo mb-1">Moagem <span class="fw-normal">(opcional)</span></label>
+                  <input type="number" step="1" class="form-control" v-model.number="form.moagem" id="moagem">
+                </div>
               </div>
-
-              <div class="mb-3">
-                <label for="marca" class="form-label">Marca</label>
-                <input type="text" class="form-control" v-model="form.nome" id="marca" required>
+              <div class="cafe-detalhes-receita">
+                <label for="receita" class="form-label cafe-detalhes-rotulo d-flex align-items-center gap-2">
+                  <span class="material-symbols-outlined" aria-hidden="true">menu_book</span>
+                  Receita <span class="fw-normal">(opcional)</span>
+                </label>
+                <textarea class="form-control" v-model="form.receita" id="receita" rows="3"></textarea>
               </div>
-
-              <div class="mb-3">
-                <label for="quantidade_cafe" class="form-label">Quantidade de café(g)</label>
-                <input type="number" step="0.1" class="form-control" v-model="form.quantidade_cafe" id="quantidade_cafe"
-                  required>
-              </div>
-
-              <div class="mb-3">
-                <label for="moagem" class="form-label">Moagem</label>
-                <input type="number" step="1" class="form-control" v-model.number="form.moagem" id="moagem">
-              </div>
-
-              <div class="mb-3">
-                <label for="quantidade_acucar" class="form-label">Quantidade de açúcar(g)</label>
-                <input type="number" step="0.1" class="form-control" v-model="form.quantidade_acucar"
-                  id="quantidade_acucar" required>
-              </div>
-
-              <div class="mb-3">
-                <label for="criador" class="form-label">Criador</label>
-                <input type="text" class="form-control" v-model="form.criador" id="criador" required>
-              </div>
-
-              <div class="mb-3">
-                <label for="receita" class="form-label">Receita</label>
-                <textarea class="form-control" v-model="form.receita" id="receita"></textarea>
-              </div>
-
             </div>
             <div class="modal-footer">
-              <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Fechar</button>
-              <button type="submit" class="btn btn-primary">Cadastrar</button>
+              <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Fechar</button>
+              <button type="submit" class="btn cafe-cadastro-enviar">Cadastrar</button>
             </div>
           </form>
         </div>
@@ -158,7 +153,7 @@
       </div>
     </div>
 
-    <div class="modal fade" id="visualizarCafeModal" tabindex="-1" aria-labelledby="visualizarCafeTitulo"
+    <div class="modal fade modal-cafe" id="visualizarCafeModal" tabindex="-1" aria-labelledby="visualizarCafeTitulo"
       aria-hidden="true">
       <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
         <div class="modal-content">
@@ -540,38 +535,38 @@ export default defineComponent({
 <style>
 @import 'datatables.net-bs5';
 
-#visualizarCafeModal {
+.modal-cafe {
   --cafe-superficie: #f6f3ef;
   --cafe-destaque: #f1e2d4;
   --cafe-icone: #714530;
   --cafe-borda: #e5dbd1;
 }
 
-.dark-mode #visualizarCafeModal {
+.dark-mode .modal-cafe {
   --cafe-superficie: #2e2a27;
   --cafe-destaque: #48362d;
   --cafe-icone: #f4c8a8;
   --cafe-borda: #4f4239;
 }
 
-#visualizarCafeModal .modal-content {
+.modal-cafe .modal-content {
   border: 1px solid var(--cafe-borda);
   border-radius: 1.25rem;
   box-shadow: 0 1rem 3rem rgba(0, 0, 0, .2);
   text-align: left;
 }
 
-#visualizarCafeModal .modal-header,
-#visualizarCafeModal .modal-body {
+.modal-cafe .modal-header,
+.modal-cafe .modal-body {
   padding: 1.25rem;
 }
 
-#visualizarCafeModal .modal-header {
+.modal-cafe .modal-header {
   background: var(--cafe-superficie);
   border-bottom-color: var(--cafe-borda);
 }
 
-.dark-mode #visualizarCafeModal .btn-close {
+.dark-mode .modal-cafe .btn-close {
   filter: invert(1);
 }
 
@@ -585,7 +580,7 @@ export default defineComponent({
   color: var(--cafe-icone);
 }
 
-#visualizarCafeModal .modal-title {
+.modal-cafe .modal-title {
   font-size: 1.375rem;
   font-weight: 700;
 }
@@ -624,6 +619,57 @@ export default defineComponent({
 
 .cafe-detalhes-receita p {
   white-space: pre-wrap;
+}
+
+.cafe-cadastro-form {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.cafe-cadastro-form .modal-footer {
+  border-top-color: var(--cafe-borda);
+}
+
+.cafe-cadastro-moagem {
+  grid-column: 1 / -1;
+}
+
+.cafe-cadastro-form .form-control,
+.cafe-cadastro-form .form-select {
+  border-radius: .625rem;
+  border-color: var(--cafe-borda);
+}
+
+.dark-mode .cafe-cadastro-form {
+  color-scheme: dark;
+}
+
+.dark-mode .cafe-cadastro-form textarea {
+  background-color: var(--backgroud-input-dark);
+  color: var(--color-white);
+}
+
+.dark-mode .cafe-cadastro-form .btn-outline-secondary {
+  color: var(--color-white);
+}
+
+.cafe-cadastro-enviar {
+  background-color: var(--cafe-icone);
+  color: var(--cafe-superficie);
+}
+
+.cafe-cadastro-enviar:hover,
+.cafe-cadastro-enviar:focus {
+  background-color: var(--cafe-destaque);
+  border-color: var(--cafe-icone);
+  color: var(--cafe-icone);
+}
+
+@media (max-width: 359px) {
+  .cafe-cadastro-form .cafe-detalhes-grade {
+    grid-template-columns: 1fr;
+  }
 }
 
 form {
