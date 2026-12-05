@@ -114,47 +114,50 @@
       </div>
     </div>
 
-    <div class="modal fade" id="cadastrarAvaliacaoModal" tabindex="-1" aria-labelledby="exampleModalLabel"
+    <div class="modal fade modal-cafe" id="cadastrarAvaliacaoModal" tabindex="-1" aria-labelledby="cadastrarAvaliacaoTitulo"
       aria-hidden="true">
-      <div class="modal-dialog">
+      <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
         <div class="modal-content">
-          <div class="modal-header">
-            <h5 class="modal-title" id="exampleModalLabel">Cadastrar Avaliação</h5>
+          <div class="modal-header align-items-start">
+            <div class="d-flex align-items-center gap-3">
+              <span class="material-symbols-outlined cafe-detalhes-icone" aria-hidden="true">coffee</span>
+              <h5 class="modal-title mb-0" id="cadastrarAvaliacaoTitulo">Cadastrar Avaliação</h5>
+            </div>
             <button type="button" class="btn-close" id="close_modal_avaliacao" data-bs-dismiss="modal"
-              aria-label="Close"></button>
+              aria-label="Fechar"></button>
           </div>
           <div class="modal-body">
 
 
-            <form @submit.prevent="formCadastrarAvaliacao">
+            <form class="cafe-avaliacao-form" @submit.prevent="formCadastrarAvaliacao">
 
-              <label for="intensidade" class="form-label">Intensidade <span class="badge bg-primary">{{
+              <label for="intensidade" class="form-label cafe-detalhes-rotulo">Intensidade <span class="badge">{{
                 parseFloat(formAvaliacao.intensidade) == 3 ? 'Ideal' :
                   parseFloat(formAvaliacao.intensidade).toFixed(1) }}</span></label>
               <input type="range" v-model="formAvaliacao.intensidade" @change="alterLabelIntensidade" class="form-range"
                 min="1" max="5" step="0.1" id="intensidade">
 
-              <label for="doce" class="form-label">Doçura <span class="badge bg-primary">{{
+              <label for="doce" class="form-label cafe-detalhes-rotulo">Doçura <span class="badge">{{
                 parseFloat(formAvaliacao.doce) == 3 ? 'Ideal' : parseFloat(formAvaliacao.doce).toFixed(1)
                   }}</span></label>
               <input type="range" v-model="formAvaliacao.doce" @change="alterLabelDoce" class="form-range" min="1"
                 max="5" step="0.1" id="doce">
 
-              <label for="sabor" class="form-label">Sabor <span class="badge bg-primary">{{
+              <label for="sabor" class="form-label cafe-detalhes-rotulo">Sabor <span class="badge">{{
                 parseFloat(formAvaliacao.sabor).toFixed(1) }}</span></label>
               <input type="range" v-model="formAvaliacao.sabor" class="form-range" min="0" max="10" step="0.1"
                 id="sabor">
 
-              <label for="nota_geral" class="form-label">Nota Geral <span class="badge bg-primary">{{
+              <label for="nota_geral" class="form-label cafe-detalhes-rotulo">Nota Geral <span class="badge">{{
                 parseFloat(formAvaliacao.nota_geral).toFixed(1) }}</span></label>
               <input type="range" v-model="formAvaliacao.nota_geral" class="form-range" min="0" max="10" step="0.1"
                 id="nota_geral">
 
               <div class="mb-3 form-group">
-                <label for="comentario" class="form-label">Comentário</label>
+                <label for="comentario" class="form-label cafe-detalhes-rotulo">Comentário</label>
                 <textarea v-model="formAvaliacao.comentario" class="form-control" id="comentario"></textarea>
               </div>
-              <button type="submit" class="btn btn-primary">Enviar</button>
+              <button type="submit" class="btn cafe-cadastro-enviar">Enviar</button>
               <span id="obs" class="m-3">* Por favor, avalie apenas uma vez</span>
             </form>
           </div>
@@ -662,11 +665,13 @@ export default defineComponent({
   border-color: var(--cafe-borda);
 }
 
-.dark-mode .cafe-cadastro-form {
+.dark-mode .cafe-cadastro-form,
+.dark-mode .cafe-avaliacao-form {
   color-scheme: dark;
 }
 
-.dark-mode .cafe-cadastro-form textarea {
+.dark-mode .cafe-cadastro-form textarea,
+.dark-mode .cafe-avaliacao-form textarea {
   background-color: var(--backgroud-input-dark);
   color: var(--color-white);
 }
@@ -685,6 +690,37 @@ export default defineComponent({
   background-color: var(--cafe-destaque);
   border-color: var(--cafe-icone);
   color: var(--cafe-icone);
+}
+
+.cafe-avaliacao-form .badge {
+  background-color: var(--cafe-destaque);
+  color: var(--cafe-icone);
+}
+
+.cafe-avaliacao-form .form-range::-webkit-slider-runnable-track {
+  background-color: var(--cafe-destaque);
+}
+
+.cafe-avaliacao-form .form-range::-moz-range-track {
+  background-color: var(--cafe-destaque);
+}
+
+.cafe-avaliacao-form .form-range::-webkit-slider-thumb,
+.cafe-avaliacao-form .form-range:active::-webkit-slider-thumb {
+  background-color: var(--cafe-icone);
+}
+
+.cafe-avaliacao-form .form-range::-moz-range-thumb,
+.cafe-avaliacao-form .form-range:active::-moz-range-thumb {
+  background-color: var(--cafe-icone);
+}
+
+.cafe-avaliacao-form .form-range:focus::-webkit-slider-thumb {
+  box-shadow: 0 0 0 .125rem var(--cafe-superficie), 0 0 0 .25rem var(--cafe-icone);
+}
+
+.cafe-avaliacao-form .form-range:focus::-moz-range-thumb {
+  box-shadow: 0 0 0 .125rem var(--cafe-superficie), 0 0 0 .25rem var(--cafe-icone);
 }
 
 form {
