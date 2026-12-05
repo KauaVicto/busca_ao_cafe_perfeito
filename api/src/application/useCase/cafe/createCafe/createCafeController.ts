@@ -8,6 +8,7 @@ interface cafeBodyRequest {
     nome: string;
     quantidade_cafe: number;
     moagem?: number | null;
+    receita?: string | null;
     quantidade_acucar: number;
     criador: string
     turno: number;
@@ -22,7 +23,7 @@ export class CreateCafeController extends Prisma {
 
     async handle(req: Request<{}, {}, cafeBodyRequest>, res: Response) {
 
-        const { dia, nome, criador, quantidade_acucar, quantidade_cafe, turno, moagem = null } = req.body
+        const { dia, nome, criador, quantidade_acucar, quantidade_cafe, turno, moagem = null, receita = null } = req.body
 
         if (moagem !== null && !Number.isInteger(moagem)) {
             throw new BadRequestError("A moagem deve ser um número inteiro ou nula.")
@@ -36,6 +37,7 @@ export class CreateCafeController extends Prisma {
                 quantidade_acucar, 
                 quantidade_cafe,
                 moagem,
+                receita,
                 turno
             }
         });

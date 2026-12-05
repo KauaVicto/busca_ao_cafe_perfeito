@@ -21,6 +21,7 @@ model Cafe {
   nome              String
   quantidade_cafe   Float
   moagem            Int?
+  receita           String?  @db.Text
   quantidade_acucar Float
   criador           String   @db.VarChar(40)
   // Adicione outros atributos relacionados ao café conforme necessário

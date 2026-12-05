@@ -95,6 +95,11 @@
                 <input type="text" class="form-control" v-model="form.criador" id="criador" required>
               </div>
 
+              <div class="mb-3">
+                <label for="receita" class="form-label">Receita</label>
+                <textarea class="form-control" v-model="form.receita" id="receita"></textarea>
+              </div>
+
             </div>
             <div class="modal-footer">
               <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Fechar</button>
@@ -279,6 +284,7 @@ export default defineComponent({
         turno: 1,
         quantidade_cafe: 0,
         moagem: '',
+        receita: '',
         quantidade_acucar: 0,
         criador: ''
       },
@@ -312,6 +318,7 @@ export default defineComponent({
         turno: parseInt(this.form.turno),
         quantidade_cafe: this.form.quantidade_cafe,
         moagem: this.form.moagem === '' ? null : this.form.moagem,
+        receita: this.form.receita === '' ? null : this.form.receita,
         quantidade_acucar: this.form.quantidade_acucar,
         criador: this.form.criador
       }
