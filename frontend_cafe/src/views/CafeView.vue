@@ -326,11 +326,22 @@ export default defineComponent({
         { data: 'nota_geral' },
         { data: 'total_avaliacao' },
         {
-          data: null, render: function (data: any, type: any, row: any, meta: any) {
+          data: null, render: function (data: Cafe, type: string) {
+            if (type !== 'display') {
+              return ''
+            }
+
             return `
-              <button type="button" data-id="${data.id}" class="btn abrir_modal_cafe" data-bs-toggle="modal" data-bs-target="#visualizarCafeModal" aria-label="Visualizar café" title="Visualizar café"><span class="material-symbols-outlined" aria-hidden="true">visibility</span></button>
-              <button data-id="${data.id}" class="btn abrir_modal_avaliacao" data-bs-toggle="modal" data-bs-target="#cadastrarAvaliacaoModal" class="btn"><span class="material-symbols-outlined" data-id="${data.id}">done_outline</span></button>
-              <button data-id="${data.id}" class="btn abrir_comentario" data-bs-toggle="modal" data-bs-target="#modal_comentarios" ><span class="material-symbols-outlined" data-id="${data.id}">comment</span></button>
+              <div class="dropdown menu-acoes-cafe">
+                <button type="button" class="btn btn-sm btn-outline-secondary dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">
+                  Ação
+                </button>
+                <ul class="dropdown-menu dropdown-menu-end">
+                  <li><button type="button" class="dropdown-item abrir_modal_cafe" data-id="${data.id}" data-bs-toggle="modal" data-bs-target="#visualizarCafeModal">Visualizar café</button></li>
+                  <li><button type="button" class="dropdown-item abrir_modal_avaliacao" data-id="${data.id}" data-bs-toggle="modal" data-bs-target="#cadastrarAvaliacaoModal">Avaliar café</button></li>
+                  <li><button type="button" class="dropdown-item abrir_comentario" data-id="${data.id}" data-bs-toggle="modal" data-bs-target="#modal_comentarios">Ver comentários</button></li>
+                </ul>
+              </div>
             `
           },
           orderable: false
@@ -676,6 +687,20 @@ form {
 .dark-mode table.dataTable a,
 .dark-mode table.dataTable button {
   color: var(--color-white);
+}
+
+.dark-mode .menu-acoes-cafe .dropdown-menu {
+  background-color: var(--background-dark);
+  border-color: var(--backgroud-input-dark);
+}
+
+.dark-mode .menu-acoes-cafe .dropdown-item {
+  color: var(--color-white);
+}
+
+.dark-mode .menu-acoes-cafe .dropdown-item:hover,
+.dark-mode .menu-acoes-cafe .dropdown-item:focus {
+  background-color: var(--backgroud-input-dark);
 }
 
 .dark-mode .pagination .page-item,
