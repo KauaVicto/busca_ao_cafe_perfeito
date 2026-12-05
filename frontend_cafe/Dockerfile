@@ -1,8 +1,13 @@
-# Use a imagem oficial do Apache como base
+FROM node:18-bookworm-slim AS build
+
+WORKDIR /app
+COPY package.json yarn.lock ./
+RUN yarn install --frozen-lockfile
+
+COPY . .
+RUN yarn build
+
 FROM httpd:2.4
 
-# Copie o seu arquivo index.html para o diretório htdocs do Apache
-COPY ./dist /usr/local/apache2/htdocs/
-
-# Altere a configuração do Apache para direcionar todas as solicitações para o index.html
-COPY ./httpd.conf /usr/local/apache2/conf/httpd.conf
+COPY --from=build /app/dist/ /usr/local/apache2/htdocs/
+COPY httpd.conf /usr/local/apache2/conf/httpd.conf
