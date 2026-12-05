@@ -177,30 +177,40 @@
             <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button>
           </div>
           <div v-if="cafeSelecionado" class="modal-body">
-            <dl class="cafe-detalhes-grade mb-3">
-              <div>
+            <dl class="row g-2 mb-2 cafe-detalhes-campos">
+              <div class="col-6">
+                <dt>Marca</dt>
+                <dd>{{ cafeSelecionado.nome }}</dd>
+              </div>
+              <div class="col-6">
+                <dt>Criador</dt>
+                <dd>{{ cafeSelecionado.criador }}</dd>
+              </div>
+              <div class="col-6">
                 <dt>Dia</dt>
                 <dd>{{ formatarDia(cafeSelecionado.dia) }}</dd>
               </div>
-              <div>
+              <div class="col-6">
                 <dt>Turno</dt>
                 <dd>{{ turnos[cafeSelecionado.turno] ?? 'Não informado' }}</dd>
               </div>
-              <div>
-                <dt>Café</dt>
-                <dd>{{ cafeSelecionado.quantidade_cafe }} g</dd>
+            </dl>
+            <dl class="row g-2 align-items-end mb-2 cafe-detalhes-campos">
+              <div class="col-3">
+                <dt>Café (g)</dt>
+                <dd>{{ cafeSelecionado.quantidade_cafe }}</dd>
               </div>
-              <div>
-                <dt>Açúcar</dt>
-                <dd>{{ cafeSelecionado.quantidade_acucar }} g</dd>
+              <div class="col-3">
+                <dt>Água (g)</dt>
+                <dd>{{ cafeSelecionado.quantidade_agua }}</dd>
               </div>
-              <div>
+              <div class="col-3">
                 <dt>Moagem</dt>
                 <dd>{{ cafeSelecionado.moagem ?? 'Não informada' }}</dd>
               </div>
-              <div>
-                <dt>Criador</dt>
-                <dd>{{ cafeSelecionado.criador }}</dd>
+              <div class="col-3">
+                <dt>Açúcar (g)</dt>
+                <dd>{{ cafeSelecionado.quantidade_acucar }}</dd>
               </div>
             </dl>
             <section class="cafe-detalhes-receita" aria-labelledby="cafeReceitaTitulo">
@@ -210,6 +220,9 @@
               </h6>
               <p class="mb-0 text-break">{{ cafeSelecionado.receita || 'Não informada' }}</p>
             </section>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Fechar</button>
           </div>
         </div>
       </div>
@@ -256,6 +269,7 @@ export interface Cafe {
   turno: number;
   nome: string;
   quantidade_cafe: number;
+  quantidade_agua: number;
   moagem: number | null;
   receita: string | null;
   quantidade_acucar: number;
@@ -424,7 +438,7 @@ export default defineComponent({
       const response = await api.get('/cafe/findall')
 
       this.cafes = response.data.cafes.map((cafe: Cafe) => {
-        let { criador, dia, turno, id, nome, quantidade_acucar, quantidade_cafe, moagem, receita, nota_geral, total_avaliacao } = cafe
+        let { criador, dia, turno, id, nome, quantidade_acucar, quantidade_cafe, quantidade_agua, moagem, receita, nota_geral, total_avaliacao } = cafe
 
         let nota: number = parseFloat(nota_geral)
         if (!nota_geral)
@@ -436,6 +450,7 @@ export default defineComponent({
           turno: turno,
           nome: nome,
           quantidade_cafe: quantidade_cafe,
+          quantidade_agua: quantidade_agua ?? 0,
           moagem: moagem,
           receita: receita,
           quantidade_acucar: quantidade_acucar,
@@ -597,13 +612,6 @@ export default defineComponent({
   font-weight: 700;
 }
 
-.cafe-detalhes-grade {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: .625rem;
-}
-
-.cafe-detalhes-grade > div,
 .cafe-detalhes-receita {
   padding: .75rem 1rem;
   border: 1px solid var(--cafe-borda);
@@ -612,15 +620,14 @@ export default defineComponent({
 }
 
 .cafe-detalhes-rotulo,
-.cafe-detalhes-grade dt {
+.cafe-detalhes-campos dt {
   color: var(--cafe-icone);
   font-size: .8125rem;
   font-weight: 600;
 }
 
-.cafe-detalhes-grade dd {
-  margin: .125rem 0 0;
-  font-weight: 600;
+.cafe-detalhes-campos dd {
+  margin: .25rem 0 0;
   overflow-wrap: anywhere;
 }
 
@@ -639,18 +646,18 @@ export default defineComponent({
   min-height: 0;
 }
 
-.cafe-cadastro-form .modal-footer {
+.modal-cafe .modal-footer {
   border-top-color: var(--cafe-borda);
 }
 
 @media (min-width: 576px) {
-  #cadastrarCafeModal .modal-dialog {
+  .modal-cafe .modal-dialog {
     max-width: min(680px, calc(100% - 2rem));
   }
 }
 
-.cafe-cadastro-form .form-control,
-.cafe-cadastro-form .form-select {
+.modal-cafe .form-control,
+.modal-cafe .form-select {
   border-radius: .625rem;
   border-color: var(--cafe-borda);
 }
@@ -664,7 +671,7 @@ export default defineComponent({
   color: var(--color-white);
 }
 
-.dark-mode .cafe-cadastro-form .btn-outline-secondary {
+.dark-mode .modal-cafe .btn-outline-secondary {
   color: var(--color-white);
 }
 
